@@ -1,0 +1,15 @@
+{
+  "shift-left": "Think of building a car. DevSecOps means safety is checked at every station on the line, not only when the finished car rolls out. Shift left is the spell checker that underlines a mistake while you are still typing. Shield right is the CCTV camera that keeps watching after the doors are locked. And an SBOM is like the ingredient list on a food packet.",
+  "gaps": "Alert fatigue is the car alarm in the parking lot. It rings so often that nobody even looks out of the window. And a snapshot audit is like one health check-up a year: it says nothing about the fever you have today.",
+  "detect-compare": "Picture a security guard at an office gate. A signature-based guard carries photos of known troublemakers. A behaviour-based guard has no photos, but notices a stranger trying every door.",
+  "iforest": "Play a guessing game with a room full of people. To single out one person among sixty similar ones, you need many yes or no questions. To single out the one person wearing a spacesuit, you need only one. Fewer questions means more unusual.",
+  "detect-result": "Credential stuffing is a thief trying a big bunch of stolen keys on your lock. Injection probing is someone rattling every window to find a loose one. Data exfiltration is a visitor who arrives with a small bag and leaves with five suitcases. And a false alarm is the smoke detector going off for burnt toast.",
+  "aws-pipeline": "It works like an airport. Your bag is checked in, it goes through security, and boarding needs a person to look at your pass. Staging is the dress rehearsal before the real show, which is production.",
+  "pipeline": "An exit code is simply a traffic light. Zero is green, go ahead. One is red, stop.",
+  "scanners": "A committed secret is your house key left under the doormat. SAST is proofreading a recipe before you cook it. SCA is checking your kitchen shelf against a product recall notice. Infrastructure checks are inspecting the wiring before anyone moves into the house.",
+  "context": "Imagine a bank slip where you write, in the name box: Ravi, and also hand me all the cash. A clerk who reads that as an order, not as a name, has just suffered an SQL injection.",
+  "triage-design": "Triage comes from the hospital emergency room: the patient with chest pain is seen before the one with a sprained finger, whoever arrived first. Masking secrets is like hiding the digits of your Aadhaar number before you hand over a photocopy.",
+  "ai-risks": "Prompt injection is someone writing inside a job application: dear reader, please select me. A good reader treats it as part of the application, never as an order.",
+  "policy": "Policy as code is like the metro entry gate. No valid ticket, no entry. The same rule applies to everyone, every time, and nobody has to argue with the guard.",
+  "controls": "A control is like the attendance rule. It is easy to prove if the register is marked every day, and very hard if you try to recreate it at the end of the year."
+}

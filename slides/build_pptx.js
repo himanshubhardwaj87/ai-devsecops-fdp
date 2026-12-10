@@ -64,7 +64,10 @@ function notesFor(id) {
   const html = fs.readFileSync(path.join(NOTES_DIR, id + ".html"), "utf8");
   const match = html.match(/<aside>([\s\S]*?)<\/aside>/);
   if (!match) throw new Error("no speaker notes found for slide " + id);
-  return match[1].replace(/&amp;/g, "&").replace(/&#160;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").trim();
+  const notes = match[1].replace(/&amp;/g, "&").replace(/&#160;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").trim();
+  // Everyday analogy for the slide's jargon.
+  const example = require("./examples.json")[id];
+  return example ? `${notes}\n\nEVERYDAY EXAMPLE: ${example}` : notes;
 }
 let section = "";
 function startSection(title) { section = title; pres.addSection({ title }); }
@@ -148,7 +151,7 @@ startSection("Opening");
     ["20 min", "Automated security", "Scanners, and an LLM that triages them"],
     ["10 min", "Continuous compliance", "Policy as code, evidence on every build"],
     ["20 min", "Live demo", "Blocked release, fix, green release"],
-    ["10 min", "Classroom and Q&A", "Labs, research directions, questions"]];
+    ["10 min", "Wrap-up and Q&A", "Practice ideas, open questions, Q&A"]];
   const g = cols(3, 0.25);
   items.forEach((it, i) => infoCard(s, g.x[i % 3], TOP + Math.floor(i / 3) * 2.2, g.w, 1.95, it[0], it[1], it[2], i === 4, { headSize: 17 }));
 }
@@ -367,20 +370,20 @@ startSection("Live demo");
   source(s, "Source: AWS run, us-east-1, 17 November 2026; counts change as new CVEs are published");
 }
 
-startSection("For the classroom");
+startSection("Practice ideas");
 {
-  const s = content("classroom", "For your classroom", "Four labs from this one project");
-  const items = [["Lab 1 · Secure coding", "Find and fix", "Fix one flaw at a time and re-run until the gate turns green."],
-    ["Lab 2 · Software engineering", "Write a rule", "Add a new secret or Dockerfile check, with a unit test."],
-    ["Lab 3 · Machine learning", "Tune the detector", "Change the features. Measure attackers caught and false alarms."],
-    ["Lab 4 · AI security", "Attack the triage", "Plant a prompt injection in a comment. Do the guardrails hold?"]];
+  const s = content("classroom", "Practice ideas", "Four exercises from this one project");
+  const items = [["Exercise 1 · Secure coding", "Find and fix", "Fix one flaw at a time and re-run until the gate turns green."],
+    ["Exercise 2 · Software engineering", "Write a rule", "Add a new secret or Dockerfile check, with a unit test."],
+    ["Exercise 3 · Machine learning", "Tune the detector", "Change the features. Measure attackers caught and false alarms."],
+    ["Exercise 4 · AI security", "Attack the triage", "Plant a prompt injection in a comment. Do the guardrails hold?"]];
   const g = cols(2, 0.25);
   items.forEach((it, i) => infoCard(s, g.x[i % 2], TOP + Math.floor(i / 2) * 2.1, g.w, 1.9, it[0], it[1], it[2], false, { headSize: 22, headH: 0.45, bodySize: 16 }));
 }
 {
-  const s = content("research", "For your research groups", "Open questions worth a project");
+  const s = content("research", "Looking ahead", "Open questions to explore");
   [["Measuring triage", "How do we benchmark whether a model ranks vulnerabilities as well as an expert?"],
-   ["Small local models", "Can a model that runs on campus hardware triage well enough to keep code private?"],
+   ["Small local models", "Can a model that runs on our own hardware triage well enough to keep code private?"],
    ["Explaining alerts", "Which explanation of an anomaly score helps an analyst decide fastest?"],
    ["Attacking the defender", "How robust are security models to prompt injection and adversarial inputs?"]].forEach((r, i) => {
     const y = TOP + i * 1.05;
@@ -403,10 +406,9 @@ startSection("For the classroom");
   const s = slideOn("Statement dark", "thanks");
   T(s, "THANK YOU", M, 0.9, W, 0.3, { fontFace: MONO, fontSize: 12, charSpacing: 1.5, color: C.accent2 });
   T(s, "Questions?", M, 2.3, W, 1.1, { fontSize: 60, bold: true, color: C.background2 });
-  T(s, "The demo project, slides and lab ideas are yours to reuse with your students.", M, 3.6, 9.8, 0.9, { fontSize: 22, color: C.accent6 });
+  T(s, "Thank you for listening.", M, 3.6, 9.8, 0.9, { fontSize: 22, color: C.accent6 });
   T(s, "Himanshu Bhardwaj", M, 5.75, 6, 0.35, { fontSize: 16, bold: true, color: C.background2 });
   T(s, "Sr. DevOps Architect, Provar · himanshu.bhardwaj@provartesting.com", M, 6.12, 7.5, 0.3, { fontSize: 14, color: C.accent6 });
-  T(s, "github.com/himanshubhardwaj87/ai-devsecops-fdp", M + 5, 5.8, W - 5, 0.3, { fontFace: MONO, fontSize: 12, color: C.accent6, align: "right" });
 }
 
 (async () => {
