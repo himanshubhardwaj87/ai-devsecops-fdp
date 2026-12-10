@@ -1,8 +1,7 @@
 # AI-Driven DevSecOps - live demo project
 
-Companion project for the AICTE ATAL FDP session
-*"AI-Driven DevSecOps: Intelligent Threat Detection, Automated Security and Continuous Compliance"*
-(IILM University, Gurugram, 14-19 December 2026).
+Companion project for the talk
+*"AI-Driven DevSecOps: Intelligent Threat Detection, Automated Security and Continuous Compliance"*.
 
 One command runs a six-stage security pipeline against a small web service called ShopLite:
 
