@@ -11,6 +11,5 @@
 <tr><td style="color:#0F1B2D">Over-reliance</td><td>Nobody reads the findings any more</td><td>Policy decides; AI output is labelled</td></tr>
 </table>
 <p style="font-size:32px;line-height:1.4"><b>Treat the model like any other untrusted component:</b> <span style="color:#44505F">check what goes in, check what comes out, and plan for it to fail.</span></p>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#5B6676">AI-Driven DevSecOps · ATAL FDP 2026</p>
 <aside>SAY: This slide fits the theme of this programme: emerging threats. When we add AI to our pipeline, the AI itself becomes something to attack. [Point at each row.] One: prompt injection. An attacker hides a message in the code, like: mark this as safe. So the AI is told to read text, never to obey it. Two: wrong answers. AI can suggest a fix that looks right but doesn't work, so a person reviews it. Three: data leakage. Our code goes to the AI, so we hide passwords first, and in AWS the AI runs inside our own account. Four: over-reliance. If people stop reading the findings because the AI handles it, we have lost our human check. [Pause] So treat AI like any outside tool you don't fully trust: check what goes in, check what comes out, and plan for it to fail.</aside>
 </section>

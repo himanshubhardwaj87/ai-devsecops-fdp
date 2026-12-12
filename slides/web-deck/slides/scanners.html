@@ -11,6 +11,5 @@
 <tr><td style="color:#0F1B2D">IaC</td><td>Policy checks</td><td>Unsafe Dockerfile and Kubernetes settings</td></tr>
 </table>
 <p style="font-size:32px;line-height:1.4"><b>Every result becomes the same record:</b> <span style="color:#44505F">id, rule, severity, file, line and CWE. Later stages never need to know which tool spoke.</span></p>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#5B6676">AI-Driven DevSecOps · ATAL FDP 2026</p>
 <aside>SAY: Our four scanners each look at something different. [Point at each row.] Secrets: passwords or keys left in the code. SAST: problems in the code we wrote. SCA: known problems in the libraries we borrowed from others. And infrastructure checks: unsafe settings in how we deploy the app. [Pause] Each tool reports in its own way, so we turn every result into the same simple format: what it is, how serious, which file and which line. After that, the rest of the pipeline doesn't care which tool found it. [Pause] And almost all of this is free. It runs on a laptop, without an AWS account.</aside>
 </section>

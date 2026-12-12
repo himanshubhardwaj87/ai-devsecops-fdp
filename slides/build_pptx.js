@@ -39,7 +39,6 @@ const C = { text1: THEME.colors.dk1, text2: THEME.colors.dk2, background1: THEME
   accent5: THEME.colors.accent5, accent6: THEME.colors.accent6 };
 
 const M = 0.89, W = 13.333 - 2 * M, TOP = 2.25, FOOT = 6.92;
-const FOOTER = "AI-Driven DevSecOps · ATAL FDP 2026";
 
 function layout(name, bg, eyebrowColor, titleColor, footColor) {
   pres.defineSlideMaster({
@@ -50,7 +49,6 @@ function layout(name, bg, eyebrowColor, titleColor, footColor) {
           fontFace: MONO, fontSize: 12, charSpacing: 1.5, color: eyebrowColor, valign: "top" }, text: "" } },
       { placeholder: { options: { name: "title", type: "title", x: M, y: 1.18, w: W, h: 0.75, margin: 0,
           fontSize: 32, bold: true, color: titleColor, valign: "top", align: "left" }, text: "" } },
-      { text: { text: FOOTER, options: { x: M, y: FOOT, w: 5, h: 0.25, margin: 0, fontSize: 10, color: footColor } } },
     ],
   });
 }
@@ -129,7 +127,6 @@ function infoCard(s, x, y, w, h, label, heading, body, dark, o) {
 startSection("Opening");
 {
   const s = slideOn("Statement dark", "cover");
-  T(s, "AICTE ATAL FACULTY DEVELOPMENT PROGRAMME · 14–19 DECEMBER 2026", M, 0.9, W, 0.3, { fontFace: MONO, fontSize: 12, charSpacing: 1.5, color: C.accent2 });
   T(s, "AI-Driven DevSecOps", M, 2.3, W, 1.1, { fontSize: 60, bold: true, color: C.background2 });
   T(s, "Intelligent threat detection, automated security and continuous compliance", M, 3.6, 9.8, 0.9, { fontSize: 22, color: C.accent6 });
   T(s, "Himanshu Bhardwaj", M, 5.75, 5, 0.35, { fontSize: 16, bold: true, color: C.background2 });
