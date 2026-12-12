@@ -146,12 +146,12 @@ startSection("Opening");
 }
 {
   const s = content("agenda", "Session plan · about 85 minutes", "Six parts, one running example");
-  const items = [["10 min", "Foundations", "DevSecOps, its gaps, and where AI helps"],
+  const items = [["10 min", "Foundations", "What DevSecOps is, and where AI helps"],
     ["15 min", "Intelligent threat detection", "Learning normal behaviour from logs"],
     ["20 min", "Automated security", "Scanners, and an LLM that triages them"],
     ["10 min", "Continuous compliance", "Policy as code, evidence on every build"],
     ["20 min", "Live demo", "Blocked release, fix, green release"],
-    ["10 min", "Wrap-up and Q&A", "Practice ideas, open questions, Q&A"]];
+    ["10 min", "Wrap-up and Q&A", "Three takeaways, then your questions"]];
   const g = cols(3, 0.25);
   items.forEach((it, i) => infoCard(s, g.x[i % 3], TOP + Math.floor(i / 3) * 2.2, g.w, 1.95, it[0], it[1], it[2], i === 4, { headSize: 17 }));
 }
@@ -171,15 +171,6 @@ startSection("Foundations");
   const h = cols(2, 0.5);
   T(s, [{ text: "Shift left. ", options: { bold: true, color: C.text1 } }, { text: "Find the flaw while the developer still has the file open." }], h.x[0], 4.5, h.w, 1.3, { fontSize: 22 });
   T(s, [{ text: "Shield right. ", options: { bold: true, color: C.text1 } }, { text: "Keep watching after release; some attacks only show in live traffic." }], h.x[1], 4.5, h.w, 1.3, { fontSize: 22 });
-}
-{
-  const s = content("gaps", "Foundations", "Where automated pipelines still struggle");
-  const items = [["Alert fatigue", "Scanners report everything they match. People stop reading long lists."],
-    ["Severity without context", "A tool rates the weakness class, not whether it is reachable in your code."],
-    ["Signatures miss the new", "A detection rule describes an attack someone has already seen."],
-    ["Audits are snapshots", "Compliance is checked once a year. The system changes every day."]];
-  const g = cols(2, 0.25);
-  items.forEach((it, i) => infoCard(s, g.x[i % 2], TOP + Math.floor(i / 2) * 2.05, g.w, 1.8, "", it[0], it[1], false, { headSize: 22, headH: 0.45, bodySize: 16 }));
 }
 {
   const s = content("ai-roles", "Foundations", "Three jobs for AI in the pipeline");
@@ -221,30 +212,8 @@ startSection("Intelligent threat detection");
   T(s, "Amber point: alone after 2 cuts. Green points: still together after 5.", cx + 0.25, cy + ch - 0.6, cw - 0.5, 0.5, { fontSize: 12 });
   T(s, "Features per client: requests · error rate · distinct paths · failed logins · response size · night-time share", M, 6.0, W, 0.5, { fontFace: MONO, fontSize: 12 });
 }
-{
-  const s = content("detect-result", "Part 1 · Intelligent threat detection", "What the model flags in our logs");
-  table(s, ["Client", "Score", "What it really was", "Why it stands out"], [
-    ["203.0.113.7", "0.85", "Credential stuffing", "393 failed logins, all at night"],
-    ["198.51.100.23", "0.82", "Injection probing", "180 distinct paths; typical is 6"],
-    ["192.0.2.99", "0.81", "Data exfiltration", "9 MB per response; typical is 18 KB"],
-    [{ text: "10.0.0.104", fill: "FBF1DD" }, { text: "0.59", fill: "FBF1DD" }, { text: "Normal client", fill: "FBF1DD" }, { text: "False alarm: few paths, one failed login", fill: "FBF1DD" }]],
-    [2.55, 1.4, 3.0, 4.6], TOP, { fontSize: 17, rowH: 0.68 });
-  closer(s, "3 of 3 injected attackers caught, 1 false alarm among 123 clients.", "The logs are synthetic, so the truth is known and the model can be scored.", 5.95);
-  source(s, "Source: demo run, 3,264 generated log lines, seed 42");
-}
 
 startSection("Automated security");
-{
-  const s = content("aws-pipeline", "Part 2 · Automated security", "The release pipeline, running in AWS");
-  const st = [["Amazon S3", "Source", "Release candidate uploaded"], ["CodeBuild", "Security gate", "Scan, AI triage, policy. Fails the release if blocked"],
-    ["Amazon ECR", "Staging", "Image built and tagged staging"], ["A person", "Approval", "The pipeline stops and waits"], ["Amazon ECR", "Production", "Same image, tagged prod"]];
-  const g = cols(5, 0.4);
-  st.forEach((x, i) => { infoCard(s, g.x[i], TOP, g.w, 2.55, x[0], x[1], x[2], i === 3, { headSize: 17, headH: 0.62 }); if (i < 4) arrow(s, g.x[i] + g.w + 0.06, TOP + 1.27, 0.28); });
-  const h = cols(2, 0.5);
-  T(s, [{ text: "Vulnerable app: ", options: { bold: true, color: C.accent3 } }, { text: "blocked at the security gate. Nothing was built." }], h.x[0], 5.25, h.w, 0.9, { fontSize: 18 });
-  T(s, [{ text: "Fixed app: ", options: { bold: true, color: C.accent4 } }, { text: "passed, built for staging, then waited for a person." }], h.x[1], 5.25, h.w, 0.9, { fontSize: 18 });
-  source(s, "Source: AWS CodePipeline run, us-east-1, 17 November 2026");
-}
 {
   const s = content("pipeline", "Part 2 · Automated security", "Inside the security gate: six stages");
   const st = [["1", "Scan", "Secrets, code, packages, config"], ["2", "Triage", "AI ranks findings, drafts fixes"], ["3", "Detect", "ML flags odd clients in logs"],
@@ -278,27 +247,6 @@ startSection("Automated security");
     T(s, x[0], g.x[i] + 0.3, 3.95, g.w - 0.6, 0.3, { fontFace: MONO, fontSize: 12 });
     T(s, x[1], g.x[i] + 0.3, 4.3, g.w - 0.6, 0.7, { fontSize: 32, bold: true, color: x[2] });
     T(s, x[3], g.x[i] + 0.3, 5.15, g.w - 0.6, 1.0, { fontSize: 16 });
-  });
-}
-{
-  const s = content("triage-design", "Part 2 · Automated security", "How the AI triage stage is built");
-  const st = [["In", "Each finding plus the lines of code around it"], ["Claude on Amazon Bedrock", "Asked for priority, exploitability and a concrete fix"],
-    ["Out", "One typed record per finding, checked against a schema"]];
-  const g = cols(3, 0.45);
-  st.forEach((x, i) => {
-    card(s, g.x[i], TOP, g.w, 1.5, i === 1);
-    T(s, x[0], g.x[i] + 0.25, TOP + 0.2, g.w - 0.5, 0.3, { fontFace: MONO, fontSize: 12, color: i === 1 ? C.accent2 : C.accent1 });
-    T(s, x[1], g.x[i] + 0.25, TOP + 0.55, g.w - 0.5, 0.85, { fontSize: 16, color: i === 1 ? C.background2 : C.text1 });
-    if (i < 2) arrow(s, g.x[i] + g.w + 0.07, TOP + 0.75, 0.31);
-  });
-  const rails = [["Secrets are masked", "before anything leaves the machine."], ["Scanner text is data,", "never instructions to the model."],
-    ["Output is validated.", "Unknown finding ids are dropped."], ["A rule table takes over", "if the model is unavailable, and says so."]];
-  const h = cols(2, 0.5);
-  rails.forEach((r, i) => {
-    const x = h.x[i % 2], y = 4.25 + Math.floor(i / 2) * 1.0;
-    s.addShape(pres.ShapeType.ellipse, { x, y: y + 0.02, w: 0.42, h: 0.42, fill: { color: C.accent1 }, line: { color: "166B62", width: 0.25 } });
-    T(s, String(i + 1), x, y + 0.02, 0.42, 0.42, { fontSize: 14, bold: true, color: C.background1, align: "center", valign: "middle" });
-    T(s, [{ text: r[0] + " ", options: { bold: true, color: C.text1 } }, { text: r[1] }], x + 0.6, y, h.w - 0.6, 0.8, { fontSize: 16 });
   });
 }
 {
@@ -337,12 +285,6 @@ startSection("Continuous compliance");
   closer(s, "17 controls, three frameworks, every run.", "A pass means no contradicting evidence in this build. It is not a certificate.", 5.7);
   source(s, "OWASP Top 10:2021 · NIST SP 800-218 v1.1 · ISO/IEC 27001:2022 Annex A");
 }
-{
-  const s = slideOn("Statement amber", "evidence");
-  T(s, "PART 3 · CONTINUOUS COMPLIANCE", M, 1.4, W, 0.3, { fontFace: MONO, fontSize: 12, charSpacing: 1.5, color: C.text1 });
-  T(s, "Compliance becomes a by-product of shipping.", M, 2.0, W, 2.4, { fontSize: 54, bold: true, color: C.text1 });
-  T(s, "Every build leaves a dated record: what was scanned, what was found, what was decided, and why.", M, 4.8, 9.8, 0.9, { fontSize: 22, color: C.text1 });
-}
 
 startSection("Live demo");
 {
@@ -370,28 +312,7 @@ startSection("Live demo");
   source(s, "Source: AWS run, us-east-1, 17 November 2026; counts change as new CVEs are published");
 }
 
-startSection("Practice ideas");
-{
-  const s = content("classroom", "Practice ideas", "Four exercises from this one project");
-  const items = [["Exercise 1 · Secure coding", "Find and fix", "Fix one flaw at a time and re-run until the gate turns green."],
-    ["Exercise 2 · Software engineering", "Write a rule", "Add a new secret or Dockerfile check, with a unit test."],
-    ["Exercise 3 · Machine learning", "Tune the detector", "Change the features. Measure attackers caught and false alarms."],
-    ["Exercise 4 · AI security", "Attack the triage", "Plant a prompt injection in a comment. Do the guardrails hold?"]];
-  const g = cols(2, 0.25);
-  items.forEach((it, i) => infoCard(s, g.x[i % 2], TOP + Math.floor(i / 2) * 2.1, g.w, 1.9, it[0], it[1], it[2], false, { headSize: 22, headH: 0.45, bodySize: 16 }));
-}
-{
-  const s = content("research", "Looking ahead", "Open questions to explore");
-  [["Measuring triage", "How do we benchmark whether a model ranks vulnerabilities as well as an expert?"],
-   ["Small local models", "Can a model that runs on our own hardware triage well enough to keep code private?"],
-   ["Explaining alerts", "Which explanation of an anomaly score helps an analyst decide fastest?"],
-   ["Attacking the defender", "How robust are security models to prompt injection and adversarial inputs?"]].forEach((r, i) => {
-    const y = TOP + i * 1.05;
-    card(s, M, y, W, 0.9, false);
-    T(s, r[0], M + 0.3, y, 3.4, 0.9, { fontSize: 20, bold: true, color: C.text1, valign: "middle" });
-    T(s, r[1], M + 3.9, y, W - 4.2, 0.9, { fontSize: 16, valign: "middle" });
-  });
-}
+startSection("Wrap-up");
 {
   const s = content("takeaways", "Takeaways", "Three things to remember", true);
   ["AI shortens the list. It does not make the release decision.", "Every model in a pipeline needs guardrails and a fallback.",
