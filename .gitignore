@@ -7,3 +7,14 @@ aws/dist/
 .env
 node_modules/
 slides/qa/
+.DS_Store
+slides/~$*
+
+# Kept locally, not shared: slide build sources, old HTML deck, demo cheat sheet
+presentation/
+slides/web-deck/
+slides/build_pptx.js
+slides/examples.json
+slides/package.json
+slides/package-lock.json
+demo-notes.md

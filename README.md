@@ -22,11 +22,7 @@ Do not deploy `app/` anywhere.
 - `aws/` - the same pipeline running in AWS (CodePipeline, CodeBuild, Amazon Inspector, Claude on
   Amazon Bedrock, a human approval stage). Start with `aws/README.md`. `aws/evidence/` holds the
   output of real runs.
-- `presentation/` - an interactive HTML presentation driven by that real output. Open
-  `presentation/index.html` in a browser; rebuild it with `python presentation/build.py`.
-
-- `slides/` - the talk as a PowerPoint file (`AI-Driven-DevSecOps.pptx`, with speaker notes) and the
-  script that builds it: `npm install` in `slides/`, then `node slides/build_pptx.js`.
+- `slides/AI-Driven-DevSecOps.pptx` - the talk as a PowerPoint file, with speaker notes.
 
 ## Setup (once, about 3 minutes)
 
